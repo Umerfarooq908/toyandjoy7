@@ -15,10 +15,12 @@ import PoliciesPage from '@/pages/PoliciesPage';
 import FaqPage from '@/pages/FaqPage';
 import WishlistPage from '@/pages/WishlistPage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import ScrollToTop from '@/components/ScrollToTop';
 
 function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollToTop />
       <AuthProvider>
         <ShopProvider>
           <Routes>

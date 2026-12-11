@@ -38,3 +38,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep anchored sections clear of the sticky header */
+section[id] {
+  scroll-margin-top: 160px;
+}
