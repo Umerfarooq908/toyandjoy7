@@ -215,6 +215,12 @@ export default function CheckoutPage() {
               <MessageCircle className="h-5 w-5" /> Send order on WhatsApp
             </a>
           )}
+          <Link
+            to="/track-order"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-cream-200 bg-white px-6 py-3.5 font-heading font-semibold text-navy-600 transition hover:bg-cream-100"
+          >
+            Track your order
+          </Link>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Link to="/shop" className="rounded-full bg-sunshine-500 px-6 py-3 font-heading font-semibold text-navy-600 transition hover:bg-sunshine-400">
               Continue Shopping

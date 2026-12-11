@@ -36,6 +36,17 @@ export default function PrivacyPage() {
           </section>
 
           <section>
+            <h2 className="font-heading text-xl font-bold text-navy-600">Cookies and Visitor Statistics</h2>
+            <p className="mt-2">
+              We use Google Analytics to understand how many people visit our website and
+              which toys they view, so we can improve the shop. Google Analytics uses
+              cookies and collects anonymous usage statistics; it does not give us your
+              name or contact details. You can block cookies in your browser settings if
+              you prefer.
+            </p>
+          </section>
+
+          <section>
             <h2 className="font-heading text-xl font-bold text-navy-600">Sharing Your Information</h2>
             <p className="mt-2">
               We do not sell your personal information. We may share relevant information with
