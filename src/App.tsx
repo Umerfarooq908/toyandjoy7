@@ -8,6 +8,7 @@ import HomePage from '@/pages/HomePage';
 import ShopPage from '@/pages/ShopPage';
 import ProductDetailPage from '@/pages/ProductDetailPage';
 import CheckoutPage from '@/pages/CheckoutPage';
+import TrackOrderPage from '@/pages/TrackOrderPage';
 import AboutPage from '@/pages/AboutPage';
 import ContactPage from '@/pages/ContactPage';
 import PrivacyPage from '@/pages/PrivacyPage';
@@ -29,6 +30,7 @@ function App() {
               <Route path="shop" element={<ShopPage />} />
               <Route path="product/:slug" element={<ProductDetailPage />} />
               <Route path="checkout" element={<CheckoutPage />} />
+              <Route path="track-order" element={<TrackOrderPage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="contact" element={<ContactPage />} />
               <Route path="privacy" element={<PrivacyPage />} />
