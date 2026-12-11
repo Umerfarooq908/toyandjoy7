@@ -132,6 +132,11 @@ export default function ProductFormModal({
       return;
     }
 
+    if (origNum !== null && origNum <= priceNum) {
+      setError('Original price must be higher than the selling price.');
+      return;
+    }
+
     const payload = {
       name: name.trim(),
       slug: slug.trim(),
@@ -154,6 +159,24 @@ export default function ProductFormModal({
     };
 
     setBusy(true);
+
+    // Slug must be unique across products (excluding the one being edited).
+    const { data: slugMatches, error: slugError } = await supabase
+      .from('products')
+      .select('id')
+      .eq('slug', slug.trim());
+
+    if (slugError) {
+      setBusy(false);
+      setError(slugError.message);
+      return;
+    }
+
+    if ((slugMatches ?? []).some((row) => row.id !== product?.id)) {
+      setBusy(false);
+      setError('That URL slug is already in use.');
+      return;
+    }
 
     let result;
 
@@ -346,7 +369,7 @@ export default function ProductFormModal({
               <input
                 value={badge}
                 onChange={(e) => setBadge(e.target.value)}
-                placeholder="e.g. Best Seller"
+                placeholder="Optional label (only if true)"
                 className="w-full rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm text-navy-600 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
               />
             </div>

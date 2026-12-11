@@ -15,9 +15,25 @@ export default function NavigationMenu() {
             className="relative"
             onMouseEnter={() => link.dropdown && setOpen(link.dropdown)}
             onMouseLeave={() => setOpen(null)}
+            onFocus={() => link.dropdown && setOpen(link.dropdown)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setOpen(null);
+            }}
           >
             <Link
               to={link.href}
+              aria-haspopup={link.dropdown ? 'true' : undefined}
+              aria-expanded={link.dropdown ? open === link.dropdown : undefined}
+              onClick={(e) => {
+                // First click opens the dropdown; clicking again follows the link.
+                if (link.dropdown && open !== link.dropdown) {
+                  e.preventDefault();
+                  setOpen(link.dropdown);
+                }
+              }}
               className="flex items-center gap-1 px-3 py-3 text-sm font-semibold text-navy-600 transition hover:text-sky-500"
             >
               {link.label}
@@ -33,6 +49,7 @@ export default function NavigationMenu() {
                     <Link
                       key={item.label}
                       to={href}
+                      onClick={() => setOpen(null)}
                       className="block px-4 py-2 text-sm font-medium text-navy-500 transition hover:bg-cream-50 hover:text-sky-500"
                     >
                       {item.label}

@@ -11,7 +11,7 @@ export default function ProductCard({ product }: { product: Product }) {
     : 0;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-3xl border border-cream-200 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-card">
+    <div className="group relative flex flex-col overflow-hidden rounded-3xl border border-cream-200 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-card">
       <Link to={`/product/${product.slug}`} className="relative aspect-square overflow-hidden bg-cream-50">
         <img
           src={product.image}

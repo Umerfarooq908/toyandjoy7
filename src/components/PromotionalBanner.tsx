@@ -28,13 +28,13 @@ export default function PromotionalBanner() {
 
             <div className="relative hidden h-48 items-center justify-center gap-3 lg:flex">
               <div className="overflow-hidden rounded-3xl bg-white p-2 shadow-card animate-float">
-                <img src="https://images.pexels.com/photos/15130371/pexels-photo-15130371.jpeg?auto=compress&cs=tinysrgb&h=300&w=300" alt="Teddy bear" className="h-28 w-28 rounded-2xl object-cover" />
+                <img src={`${import.meta.env.BASE_URL}products/tom-cat-main.jpg`} alt="Intelligent Tom Cat talking toy" className="h-28 w-28 rounded-2xl object-cover" />
               </div>
               <div className="overflow-hidden rounded-3xl bg-white p-2 shadow-card animate-float-slow mt-8" style={{ animationDelay: '0.5s' }}>
-                <img src="https://images.pexels.com/photos/4406227/pexels-photo-4406227.jpeg?auto=compress&cs=tinysrgb&h=300&w=300" alt="Toy car" className="h-28 w-28 rounded-2xl object-cover" />
+                <img src={`${import.meta.env.BASE_URL}products/soccer-bubble-car-main.jpg`} alt="RC Soccer Bubble Car" className="h-28 w-28 rounded-2xl object-cover" />
               </div>
               <div className="overflow-hidden rounded-3xl bg-white p-2 shadow-card animate-float" style={{ animationDelay: '1s' }}>
-                <img src="https://images.pexels.com/photos/7105805/pexels-photo-7105805.jpeg?auto=compress&cs=tinysrgb&h=300&w=300" alt="Rocket toy" className="h-28 w-28 rounded-2xl object-cover" />
+                <img src={`${import.meta.env.BASE_URL}products/combat-drone-main.jpg`} alt="Combat Aircraft Drone" className="h-28 w-28 rounded-2xl object-cover" />
               </div>
             </div>
           </div>

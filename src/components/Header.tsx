@@ -20,9 +20,14 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
   const { products } = useProducts({ limit: 50 });
   const suggestions: Product[] = query
-    ? products.filter((p) =>
-        p.name.toLowerCase().includes(query.toLowerCase())
-      ).slice(0, 5)
+    ? products.filter((p) => {
+        const q = query.toLowerCase();
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.category_name.toLowerCase().includes(q) ||
+          (p.description ?? '').toLowerCase().includes(q)
+        );
+      }).slice(0, 5)
     : [];
 
   useEffect(() => () => clearTimeout(blurTimer.current), []);

@@ -45,7 +45,7 @@ export default function HeroBanner() {
               Shop Now
             </Link>
             <Link
-              to="/shop"
+              to="/#categories"
               className="flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-heading font-semibold text-navy-600 shadow-soft transition hover:scale-105"
             >
               <Compass className="h-5 w-5" />
@@ -60,24 +60,24 @@ export default function HeroBanner() {
             {/* Main teddy */}
             <div className="relative z-10 mx-auto w-64 overflow-hidden rounded-[2.5rem] bg-white/20 shadow-float backdrop-blur sm:w-72 lg:w-80">
               <img
-                src="https://images.pexels.com/photos/15130371/pexels-photo-15130371.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                alt="Adorable brown teddy bear with a red scarf"
+                src={`${import.meta.env.BASE_URL}products/fairy-wings-main.jpg`}
+                alt="Light Up Fairy Wings"
                 className="h-80 w-full object-cover sm:h-96"
                 loading="eager"
               />
             </div>
             {/* Floating toy cards */}
             <div className="absolute -left-4 top-6 hidden animate-float rounded-2xl bg-white p-2 shadow-card sm:block">
-              <img src="https://images.pexels.com/photos/9271758/pexels-photo-9271758.jpeg?auto=compress&cs=tinysrgb&h=300&w=300" alt="Wooden stacking rings toy" className="h-16 w-16 rounded-xl object-cover" />
+              <img src={`${import.meta.env.BASE_URL}products/giraffe-table-main.jpg`} alt="Giraffe Projector Drawing Table" className="h-16 w-16 rounded-xl object-cover" />
             </div>
             <div className="absolute -right-2 top-12 hidden animate-float-slow rounded-2xl bg-white p-2 shadow-card sm:block" style={{ animationDelay: '1s' }}>
-              <img src="https://images.pexels.com/photos/4406227/pexels-photo-4406227.jpeg?auto=compress&cs=tinysrgb&h=300&w=300" alt="Yellow toy car" className="h-16 w-16 rounded-xl object-cover" />
+              <img src={`${import.meta.env.BASE_URL}products/lamborghini-main.jpg`} alt="Lamborghini 1:32 die-cast sports car" className="h-16 w-16 rounded-xl object-cover" />
             </div>
             <div className="absolute -left-2 bottom-8 hidden animate-float-slow rounded-2xl bg-white p-2 shadow-card sm:block" style={{ animationDelay: '0.5s' }}>
-              <img src="https://images.pexels.com/photos/11140406/pexels-photo-11140406.jpeg?auto=compress&cs=tinysrgb&h=300&w=300" alt="Wooden toy train" className="h-16 w-16 rounded-xl object-cover" />
+              <img src={`${import.meta.env.BASE_URL}products/blast-main.jpg`} alt="BLAST soft bullet toy gun" className="h-16 w-16 rounded-xl object-cover" />
             </div>
             <div className="absolute -right-4 bottom-4 hidden animate-float rounded-2xl bg-white p-2 shadow-card sm:block" style={{ animationDelay: '1.5s' }}>
-              <img src="https://images.pexels.com/photos/7105805/pexels-photo-7105805.jpeg?auto=compress&cs=tinysrgb&h=300&w=300" alt="Rocket toy" className="h-16 w-16 rounded-xl object-cover" />
+              <img src={`${import.meta.env.BASE_URL}products/magnetic-blocks-main.jpg`} alt="Magnetic building blocks" className="h-16 w-16 rounded-xl object-cover" />
             </div>
           </div>
         </div>

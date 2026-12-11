@@ -8,7 +8,7 @@ interface BreadcrumbProps {
 export default function Breadcrumb({ items }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-navy-400">
-      <Link to="/" className="flex items-center transition hover:text-sky-500">
+      <Link to="/" aria-label="Home" className="flex items-center transition hover:text-sky-500">
         <Home className="h-4 w-4" />
       </Link>
       {items.map((item) => (

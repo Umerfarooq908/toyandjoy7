@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { ageGroups } from '@/data/catalog';
+import { useProducts } from '@/hooks/useCatalog';
 
 const ageImages: Record<string, string> = {
-  '0-2': 'https://images.pexels.com/photos/31152754/pexels-photo-31152754.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  '3-5': 'https://images.pexels.com/photos/7491112/pexels-photo-7491112.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  '6-8': 'https://images.pexels.com/photos/3661452/pexels-photo-3661452.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  '9-12': 'https://images.pexels.com/photos/15250000/pexels-photo-15250000.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  '13-15': 'https://images.pexels.com/photos/3697812/pexels-photo-3697812.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  '0-2': `${import.meta.env.BASE_URL}products/baby-jhula-main.jpg`,
+  '3-5': `${import.meta.env.BASE_URL}products/giraffe-table-main.jpg`,
+  '6-8': `${import.meta.env.BASE_URL}products/sup-main.jpg`,
+  '9-12': `${import.meta.env.BASE_URL}products/blast-main.jpg`,
+  '13-15': `${import.meta.env.BASE_URL}products/combat-drone-main.jpg`,
 };
 
 const ageBgs: Record<string, string> = {
@@ -27,6 +28,13 @@ const ageSubs: Record<string, string> = {
 };
 
 export default function AgeCategories() {
+  const { products } = useProducts({ limit: 100 });
+
+  // Only show age groups that have at least one product.
+  const visibleAgeGroups = ageGroups.filter((age) =>
+    products.some((p) => p.age_group === age.value),
+  );
+
   return (
     <section id="age" className="bg-cream-100 py-16">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
@@ -38,7 +46,7 @@ export default function AgeCategories() {
         </div>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {ageGroups.map((age) => (
+          {visibleAgeGroups.map((age) => (
             <Link
               key={age.value}
               to={`/shop?age=${age.value}`}

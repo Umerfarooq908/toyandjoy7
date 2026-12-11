@@ -1,9 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { useCategories } from '@/hooks/useCatalog';
+import { useCategories, useProducts } from '@/hooks/useCatalog';
 
 export default function CategoryGrid() {
   const { categories, loading } = useCategories();
+  const { products, loading: productsLoading } = useProducts({ limit: 100 });
+
+  // Show every category that has at least one product; hide empty ones.
+  const visibleCategories = categories.filter((cat) =>
+    products.some((p) => p.category_slug === cat.slug),
+  );
 
   return (
     <section id="categories" className="bg-white py-16">
@@ -15,7 +21,7 @@ export default function CategoryGrid() {
           <p className="mt-3 text-navy-400">Explore a wonderful world of play, learning, and imagination.</p>
         </div>
 
-        {loading ? (
+        {loading || productsLoading ? (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="h-52 animate-pulse rounded-3xl bg-cream-100" />
@@ -23,7 +29,7 @@ export default function CategoryGrid() {
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {categories.slice(0, 8).map((cat) => (
+            {visibleCategories.map((cat) => (
               <Link
                 key={cat.id}
                 to={`/shop?category=${cat.slug}`}

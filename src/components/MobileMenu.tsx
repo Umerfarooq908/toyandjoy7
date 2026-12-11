@@ -1,5 +1,6 @@
-import { X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { X, Search } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 import { navLinks, categoryDropdown, ageDropdown } from '@/data/catalog';
 
@@ -9,6 +10,18 @@ interface MobileMenuProps {
 }
 
 export default function MobileMenu({ open, onClose }: MobileMenuProps) {
+  const [query, setQuery] = useState('');
+  const navigate = useNavigate();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (query.trim()) {
+      navigate(`/shop?q=${encodeURIComponent(query.trim())}`);
+      setQuery('');
+      onClose();
+    }
+  };
+
   return (
     <>
       <div
@@ -31,6 +44,17 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
           </button>
         </div>
         <nav className="flex-1 overflow-y-auto px-5 py-4">
+          <form onSubmit={handleSearch} className="relative mb-4">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-navy-400" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search toys..."
+              aria-label="Search toys"
+              className="w-full rounded-full border border-cream-200 bg-cream-50 py-2.5 pl-12 pr-4 text-sm text-navy-600 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20"
+            />
+          </form>
           <ul className="space-y-1">
             {navLinks.map((link) => (
               <li key={link.label}>
