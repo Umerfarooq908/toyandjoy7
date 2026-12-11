@@ -10,6 +10,7 @@ const quickLinks = [
 ];
 
 const supportLinks = [
+  { label: 'Track Your Order', to: '/track-order' },
   { label: 'FAQs', to: '/faq' },
   { label: 'Shipping Information', to: '/policies#delivery' },
   { label: 'Returns & Refunds', to: '/policies#returns' },
