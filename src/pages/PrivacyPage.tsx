@@ -15,9 +15,9 @@ export default function PrivacyPage() {
             <h2 className="font-heading text-xl font-bold text-navy-600">Information We Collect</h2>
             <p className="mt-2">
               We may collect your name, email address, phone number, delivery address, order
-              details, and messages you send us. If you create an account, your account
-              information is handled through our authentication provider, Supabase. We do not
-              ask you to send us your password.
+              details, and messages you send us. Customers cannot create accounts on this
+              website — accounts are for Toy &amp; Joy admin use only, handled through our
+              authentication provider, Supabase. We do not ask you to send us your password.
             </p>
             <p className="mt-2">
               Our website hosting and service providers may also collect basic technical
@@ -28,9 +28,10 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-heading text-xl font-bold text-navy-600">How We Use Your Information</h2>
             <p className="mt-2">
-              We use your information to manage accounts, process and deliver orders, respond
-              to questions, improve our services, and protect our website from misuse. We may
-              send promotional messages if you have agreed to receive them.
+              We use your information to process and deliver orders, respond to questions,
+              improve our services, and protect our website from misuse. We do not run a
+              newsletter list — marketing messages are only sent to people who ask for them
+              via WhatsApp or email.
             </p>
           </section>
 
@@ -63,9 +64,9 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-heading text-xl font-bold text-navy-600">Children&rsquo;s Privacy</h2>
             <p className="mt-2">
-              Toy &amp; Joy sells toys, but purchases and website accounts should be managed by
-              an adult. We do not knowingly ask children to create accounts or provide personal
-              information.
+              Toy &amp; Joy sells toys, but purchases should be made by an adult. Customers
+              cannot create accounts on this website, and we do not knowingly ask children to
+              provide personal information.
             </p>
           </section>
 

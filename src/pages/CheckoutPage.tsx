@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, ShoppingBag, CreditCard, Banknote, Smartphone, Wallet, ChevronDown } from 'lucide-react';
+import { Check, ShoppingBag, CreditCard, Banknote, Smartphone, Wallet, ChevronDown, MessageCircle } from 'lucide-react';
 import Breadcrumb from '@/components/Breadcrumb';
 import { useShop, formatPKR } from '@/context/ShopContext';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
@@ -35,6 +35,9 @@ export default function CheckoutPage() {
   const [placedOrderId, setPlacedOrderId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
+  // Snapshot of the placed order, kept after the cart is cleared so the
+  // success screen and WhatsApp summary show the real items and total.
+  const [placedSummary, setPlacedSummary] = useState<{ total: number; whatsappText: string } | null>(null);
 
   const finalTotal = cartTotal;
 
@@ -53,6 +56,8 @@ export default function CheckoutPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // The order row already exists — never insert a duplicate on retry.
+    if (placedOrderId) return;
     if (!isSupabaseConfigured) {
       setOrderError('Online ordering is temporarily unavailable while the store database is being configured. Please try again later.');
       return;
@@ -122,9 +127,24 @@ export default function CheckoutPage() {
 
     if (itemsError) {
       setSubmitting(false);
-      setOrderError('Your order was placed but the items could not be saved. Please contact support.');
+      setOrderError(
+        `Your order was placed (order number ${orderData.id.slice(0, 8).toUpperCase()}) but the items could not be saved. Please message Toy & Joy on WhatsApp 0340 2320338 with that order number so we can complete your order. Please do not place the order again.`,
+      );
       return;
     }
+
+    const orderNumber = orderData.id.slice(0, 8).toUpperCase();
+    setPlacedSummary({
+      total: finalTotal,
+      whatsappText: [
+        'Hi Toy & Joy! I just placed an order on the website.',
+        `Order number: ${orderNumber}`,
+        ...cart.map((item) => `- ${item.name} x ${item.quantity} — ${formatPKR(item.price * item.quantity)}`),
+        `Total: ${formatPKR(finalTotal)}`,
+        `Name: ${form.fullName}`,
+        `Mobile: ${form.mobile}`,
+      ].join('\n'),
+    });
 
     setSubmitting(false);
     setOrderPlaced(true);
@@ -178,13 +198,23 @@ export default function CheckoutPage() {
               </div>
               <div className="border-t border-cream-200 pt-2 flex justify-between">
                 <span className="font-heading font-bold text-navy-600">Total</span>
-                <span className="font-heading font-bold text-navy-600">{formatPKR(finalTotal)}</span>
+                <span className="font-heading font-bold text-navy-600">{formatPKR(placedSummary?.total ?? finalTotal)}</span>
               </div>
               <p className="pt-2 text-xs text-navy-400">
                 Delivery charges will be confirmed when we contact you to confirm your order. Returns and exchanges are accepted within 7 days of delivery — see our <Link to="/policies" className="font-semibold text-sky-500 hover:text-sky-400">Store Policies</Link>.
               </p>
             </div>
           </div>
+          {placedSummary && (
+            <a
+              href={`https://wa.me/923402320338?text=${encodeURIComponent(placedSummary.whatsappText)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-grass-500 px-6 py-3.5 font-heading font-semibold text-white shadow-soft transition hover:opacity-90"
+            >
+              <MessageCircle className="h-5 w-5" /> Send order on WhatsApp
+            </a>
+          )}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Link to="/shop" className="rounded-full bg-sunshine-500 px-6 py-3 font-heading font-semibold text-navy-600 transition hover:bg-sunshine-400">
               Continue Shopping
@@ -319,7 +349,6 @@ export default function CheckoutPage() {
                     className="w-full rounded-xl border border-cream-200 px-4 py-2.5 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
                     placeholder="74000"
                   />
-                  {errors.postalCode && <p className="mt-1 text-xs text-pink-500">{errors.postalCode}</p>}
                 </div>
                 <div className="sm:col-span-2">
                   <label className="mb-1 block text-sm font-semibold text-navy-600">Order Notes (optional)</label>
@@ -390,7 +419,7 @@ export default function CheckoutPage() {
                       <Link to={`/product/${item.slug}`} className="text-sm font-semibold text-navy-600 hover:text-sky-500">{item.name}</Link>
                       <span className="text-xs text-sky-500">{formatPKR(item.price)}</span>
                       <div className="mt-1 flex items-center gap-2">
-                        <button type="button" onClick={() => updateQuantity(item.id, item.quantity - 1)} className="text-xs text-navy-400 hover:text-navy-600">–</button>
+                        <button type="button" onClick={() => (item.quantity <= 1 ? removeFromCart(item.id) : updateQuantity(item.id, item.quantity - 1))} className="text-xs text-navy-400 hover:text-navy-600">–</button>
                         <span className="text-xs font-semibold text-navy-600">Qty {item.quantity}</span>
                         <button type="button" onClick={() => updateQuantity(item.id, item.quantity + 1)} className="text-xs text-navy-400 hover:text-navy-600">+</button>
                         <button type="button" onClick={() => removeFromCart(item.id)} className="ml-2 text-xs text-pink-500 hover:text-pink-600">Remove</button>
@@ -412,13 +441,13 @@ export default function CheckoutPage() {
                   <span className="font-heading text-xl font-bold text-navy-600">{formatPKR(finalTotal)}</span>
                 </div>
                 <p className="pt-1 text-xs leading-relaxed text-navy-400">
-                  Free delivery on orders over Rs 3,000. Delivery charges for smaller orders will be confirmed when we contact you to confirm your order. Delivery: Karachi 1–2 days, other cities 3–7 days.
+                  Delivery charges are confirmed when we contact you to confirm your order. Delivery: Karachi 1–2 days, other cities 3–7 days.
                 </p>
               </div>
 
               <button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || placedOrderId !== null}
                 className="mt-6 w-full rounded-full bg-sunshine-500 py-3.5 font-heading font-semibold text-navy-600 transition hover:bg-sunshine-400 hover:shadow-soft disabled:opacity-60"
               >
                 {submitting ? 'Placing Order…' : 'Place Order'}

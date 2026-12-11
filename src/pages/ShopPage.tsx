@@ -11,7 +11,6 @@ const SORT_OPTIONS = [
   { value: 'newest', label: 'Newest First' },
   { value: 'price-low', label: 'Price: Low to High' },
   { value: 'price-high', label: 'Price: High to Low' },
-  { value: 'rating', label: 'Top Rated' },
 ];
 
 export default function ShopPage() {
@@ -29,7 +28,6 @@ export default function ShopPage() {
   // section, e.g. /shop?price_max=3000).
   const [priceMin, setPriceMin] = useState(searchParams.get('price_min') ?? '');
   const [priceMax, setPriceMax] = useState(searchParams.get('price_max') ?? '');
-  const [inStockOnly, setInStockOnly] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
@@ -52,7 +50,6 @@ export default function ShopPage() {
     setSearchParams(new URLSearchParams());
     setPriceMin('');
     setPriceMax('');
-    setInStockOnly(false);
     setSearchInput('');
   };
 
@@ -69,7 +66,8 @@ export default function ShopPage() {
       const q = query.toLowerCase();
       result = result.filter((p) =>
         p.name.toLowerCase().includes(q) ||
-        p.category_name.toLowerCase().includes(q)
+        p.category_name.toLowerCase().includes(q) ||
+        (p.description ?? '').toLowerCase().includes(q)
       );
     }
     if (priceMin) {
@@ -77,9 +75,6 @@ export default function ShopPage() {
     }
     if (priceMax) {
       result = result.filter((p) => p.price <= Number(priceMax));
-    }
-    if (inStockOnly) {
-      result = result.filter((p) => p.stock > 0);
     }
 
     switch (sort) {
@@ -89,17 +84,22 @@ export default function ShopPage() {
       case 'price-high':
         result.sort((a, b) => b.price - a.price);
         break;
-      case 'rating':
-        result.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
-        break;
       default:
         result.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
     }
 
     return result;
-  }, [products, categorySlug, ageGroup, query, priceMin, priceMax, inStockOnly, sort]);
+  }, [products, categorySlug, ageGroup, query, priceMin, priceMax, sort]);
 
   const activeCategory = categories.find((c) => c.slug === categorySlug);
+
+  // Only list filters that can actually return products.
+  const categoriesWithProducts = categories.filter((cat) =>
+    products.some((p) => p.category_slug === cat.slug),
+  );
+  const ageGroupsWithProducts = ageGroups.filter((age) =>
+    products.some((p) => p.age_group === age.value),
+  );
 
   return (
     <div className="bg-cream-50">
@@ -163,7 +163,7 @@ export default function ShopPage() {
                   >
                     All Categories
                   </button>
-                  {categories.map((cat) => (
+                  {categoriesWithProducts.map((cat) => (
                     <button
                       key={cat.id}
                       onClick={() => setParam('category', cat.slug)}
@@ -185,7 +185,7 @@ export default function ShopPage() {
                   >
                     All Ages
                   </button>
-                  {ageGroups.map((age) => (
+                  {ageGroupsWithProducts.map((age) => (
                     <button
                       key={age.value}
                       onClick={() => setParam('age', age.value)}
@@ -217,20 +217,6 @@ export default function ShopPage() {
                     className="w-full rounded-lg border border-cream-200 px-3 py-1.5 text-sm outline-none focus:border-sky-500"
                   />
                 </div>
-              </div>
-
-              {/* Availability filter */}
-              <div>
-                <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-navy-400">Availability</h3>
-                <label className="flex items-center gap-2 text-sm text-navy-500">
-                  <input
-                    type="checkbox"
-                    checked={inStockOnly}
-                    onChange={(e) => setInStockOnly(e.target.checked)}
-                    className="h-4 w-4 rounded border-cream-200 text-sky-500 focus:ring-sky-500"
-                  />
-                  In Stock Only
-                </label>
               </div>
             </div>
           </aside>

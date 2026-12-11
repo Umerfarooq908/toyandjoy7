@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Heart, ShoppingCart, Check, Minus, Plus, Banknote, Truck, RotateCcw, ArrowRight } from 'lucide-react';
 import Breadcrumb from '@/components/Breadcrumb';
@@ -6,6 +6,21 @@ import ProductCard from '@/components/ProductCard';
 import { useProduct, useRelatedProducts } from '@/hooks/useCatalog';
 import { useShop, formatPKR } from '@/context/ShopContext';
 import { ageGroups } from '@/data/catalog';
+
+// Extra gallery photos that exist in public/products/, keyed by the
+// product image filename prefix (image minus "-main.jpg").
+const GALLERY_EXTRAS: Record<string, string[]> = {
+  blast: ['blast-detail-bullets.jpg', 'blast-detail-grip.jpg', 'blast-all-stuff.jpg', 'blast-bullets-target.jpg', 'blast-parts-labelled.jpg'],
+  combo: ['combo-detail-books.jpg', 'combo-detail-keychain.jpg', 'combo-all-stuff.jpg', 'combo-parts-labelled.jpg'],
+  duck: ['duck-detail-track.jpg', 'duck-detail-piano.jpg', 'duck-parts-labelled.jpg'],
+  hair: ['hair-detail-top.jpg', 'hair-detail-bottom.jpg', 'hair-all-stuff.jpg', 'hair-parts-labelled.jpg'],
+  'hanging-tennis': ['hanging-tennis-detail-frame.jpg', 'hanging-tennis-detail-paddles.jpg', 'hanging-tennis-all-stuff.jpg', 'hanging-tennis-parts-labelled.jpg'],
+  lamborghini: ['lamborghini-detail-doors.jpg', 'lamborghini-all-stuff.jpg', 'lamborghini-parts-labelled.jpg'],
+  pucket: ['pucket-detail-board.jpg', 'pucket-detail-pucks.jpg', 'pucket-all-stuff.jpg', 'pucket-parts-labelled.jpg'],
+  sup: ['sup-detail-console.jpg', 'sup-detail-cables.jpg', 'sup-all-stuff.jpg', 'sup-parts-labelled.jpg'],
+  t3: ['t3-detail-console.jpg', 't3-detail-controller.jpg', 't3-all-stuff.jpg', 't3-parts-labelled.jpg'],
+  walkie: ['walkie-detail.jpg', 'walkie-all-stuff.jpg', 'walkie-parts-labelled.jpg'],
+};
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
@@ -16,6 +31,12 @@ export default function ProductDetailPage() {
 
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [activeImage, setActiveImage] = useState(0);
+
+  // Reset the gallery when navigating to a different product.
+  useEffect(() => {
+    setActiveImage(0);
+  }, [slug]);
 
   if (loading) {
     return (
@@ -53,6 +74,16 @@ export default function ProductDetailPage() {
     ? ageGroups.find((a) => a.value === product.age_group)?.label
     : null;
 
+  // Gallery: this product's own photos only (main + any extras on file).
+  const imagePrefix = (product.image.split('/').pop() ?? '').replace(/-main\.jpg$/, '');
+  const gallery = [
+    product.image,
+    ...(GALLERY_EXTRAS[imagePrefix] ?? []).map(
+      (file) => `${import.meta.env.BASE_URL}products/${file}`,
+    ),
+  ];
+  const activeGalleryImage = gallery[Math.min(activeImage, gallery.length - 1)];
+
   const handleAddToCart = () => {
     for (let i = 0; i < quantity; i++) {
       addToCart(product);
@@ -82,7 +113,7 @@ export default function ProductDetailPage() {
           {/* Image gallery */}
           <div>
             <div className="relative overflow-hidden rounded-3xl bg-white shadow-soft">
-              <img src={product.image} alt={product.name} className="aspect-square w-full object-cover" />
+              <img src={activeGalleryImage} alt={product.name} className="aspect-square w-full object-cover" />
               {discount > 0 && (
                 <span className="absolute left-4 top-4 rounded-full bg-pink-500 px-3 py-1.5 text-sm font-bold text-white shadow-soft">
                   -{discount}% OFF
@@ -94,17 +125,27 @@ export default function ProductDetailPage() {
                 </span>
               )}
             </div>
-            {/* Thumbnail placeholder gallery */}
-            <div className="mt-3 flex gap-2">
-              <div className="h-16 w-16 overflow-hidden rounded-xl border-2 border-sky-500 bg-white">
-                <img src={product.image} alt="" className="h-full w-full object-cover" />
+            {/* Thumbnail gallery — this product's own photos */}
+            {gallery.length > 1 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {gallery.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setActiveImage(i)}
+                    aria-label={`View photo ${i + 1} of ${product.name}`}
+                    aria-pressed={i === activeImage}
+                    className={`h-16 w-16 overflow-hidden rounded-xl bg-white transition ${
+                      i === activeImage
+                        ? 'border-2 border-sky-500'
+                        : 'border border-cream-200 hover:border-sky-400'
+                    }`}
+                  >
+                    <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
+                  </button>
+                ))}
               </div>
-              {related.slice(0, 3).map((r) => (
-                <Link key={r.id} to={`/product/${r.slug}`} className="h-16 w-16 overflow-hidden rounded-xl border border-cream-200 bg-white transition hover:border-sky-400">
-                  <img src={r.image} alt="" className="h-full w-full object-cover" />
-                </Link>
-              ))}
-            </div>
+            )}
           </div>
 
           {/* Product info */}

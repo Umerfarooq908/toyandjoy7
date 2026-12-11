@@ -15,6 +15,10 @@ export default function ContactPage() {
     window.location.href = `mailto:toyandjoy007@gmail.com?subject=${subject}&body=${body}`;
   };
 
+  const whatsappHref = `https://wa.me/923402320338?text=${encodeURIComponent(
+    `Hi Toy & Joy!${name ? ` My name is ${name}.` : ''}${message ? `\n\n${message}` : ''}${email ? `\n\nMy email: ${email}` : ''}`,
+  )}`;
+
   return (
     <div className="bg-cream-50 py-12">
       <div className="mx-auto max-w-3xl px-4 lg:px-8">
@@ -95,12 +99,22 @@ export default function ContactPage() {
                 placeholder="How can we help?"
               />
             </div>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 rounded-full bg-sunshine-500 px-6 py-3 font-heading font-semibold text-navy-600 transition hover:bg-sunshine-400"
-            >
-              <Send className="h-5 w-5" /> Send via Email
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-full bg-sunshine-500 px-6 py-3 font-heading font-semibold text-navy-600 transition hover:bg-sunshine-400"
+              >
+                <Send className="h-5 w-5" /> Send via Email
+              </button>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-grass-500 px-6 py-3 font-heading font-semibold text-white transition hover:opacity-90"
+              >
+                <MessageCircle className="h-5 w-5" /> Send via WhatsApp
+              </a>
+            </div>
           </form>
         </div>
       </div>

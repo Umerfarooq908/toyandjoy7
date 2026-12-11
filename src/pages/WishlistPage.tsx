@@ -10,21 +10,29 @@ export default function WishlistPage() {
   const { wishlist, toggleWishlist } = useShop();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     async function fetch() {
       if (wishlist.length === 0) {
         setProducts([]);
+        setLoadError(false);
         setLoading(false);
         return;
       }
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('products')
         .select('*')
         .in('id', wishlist)
         .eq('is_active', true);
       if (cancelled) return;
+      if (error) {
+        setLoadError(true);
+        setLoading(false);
+        return;
+      }
+      setLoadError(false);
       setProducts((data ?? []) as Product[]);
       setLoading(false);
     }
@@ -49,6 +57,14 @@ export default function WishlistPage() {
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="h-80 animate-pulse rounded-3xl bg-cream-100" />
             ))}
+          </div>
+        ) : loadError ? (
+          <div className="mt-8 flex flex-col items-center justify-center rounded-3xl border border-cream-200 bg-white py-16 text-center shadow-soft">
+            <Heart className="mb-3 h-12 w-12 text-navy-400" />
+            <p className="font-heading text-lg font-bold text-navy-600">Couldn&rsquo;t load your wishlist</p>
+            <p className="mt-1 text-sm text-navy-400">
+              Check your connection and try again.
+            </p>
           </div>
         ) : products.length === 0 ? (
           <div className="mt-8 flex flex-col items-center justify-center rounded-3xl border border-cream-200 bg-white py-16 text-center shadow-soft">

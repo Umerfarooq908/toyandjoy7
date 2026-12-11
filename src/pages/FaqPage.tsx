@@ -12,8 +12,8 @@ const faqs = [
     a: 'Delivery takes 1–2 days in Karachi and 3–7 days in other cities, after your order is confirmed.',
   },
   {
-    q: 'Is delivery free?',
-    a: 'Yes, delivery is free on orders over Rs 3,000. For smaller orders, the delivery charge is confirmed when we contact you to confirm your order.',
+    q: 'How much does delivery cost?',
+    a: 'Delivery charges are confirmed when we contact you to confirm your order.',
   },
   {
     q: 'What does "Order now — we get it for you" mean?',

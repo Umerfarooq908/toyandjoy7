@@ -31,9 +31,9 @@ export default function PoliciesPage() {
             <h2 className="font-heading text-xl font-bold text-navy-600">Delivery</h2>
             <p className="mt-2">
               Toy &amp; Joy delivers across Pakistan. Estimated delivery time is 1–2 days in
-              Karachi and 3–7 days in other cities after order confirmation. Delivery is
-              free on orders over Rs 3,000. For smaller orders, delivery charges
-              are confirmed when we contact you to confirm your order. Delivery times may
+              Karachi and 3–7 days in other cities after order confirmation. Delivery
+              charges are confirmed when we contact you to confirm your order. Delivery
+              times may
               change due to courier or other circumstances.
             </p>
             <p className="mt-2">
