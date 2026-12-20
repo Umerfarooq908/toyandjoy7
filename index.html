@@ -278,7 +278,7 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
 .field textarea{min-height:76px;resize:vertical}
 .field input:focus,.field textarea:focus,.field select:focus{outline:3px solid var(--soft-blue);border-color:var(--blue)}
 .field .err{display:none;color:var(--pink);font-size:.85rem}
-.field.invalid input,.field.invalid textarea{border-color:var(--pink)}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--pink)}
 .field.invalid .err{display:block}
 .pay-options{display:grid;gap:10px}
 .pay-option{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:18px;padding:15px 16px;cursor:pointer;background:var(--bg)}
@@ -290,17 +290,6 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
 .pay-panel.show{display:block}
 .pay-panel p,.pay-panel li{font-weight:700;line-height:1.55;color:var(--ink)}
 .pay-panel p{margin:0 0 10px}.pay-panel ol{margin:0 0 12px;padding-left:20px}
-.bank-box{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
-.bank-box h4{font-family:"Baloo 2";font-size:1.08rem;margin:0 0 10px}
-.bank-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.bank-row:first-of-type{border-top:0}
-.bank-row .k{color:var(--muted);font-weight:800;font-size:.88rem}
-.bank-row .v{font-weight:900;letter-spacing:.02em;word-break:break-all;text-align:right}
-.bank-row .v small{display:block;color:var(--muted);font-weight:800;letter-spacing:0}
-.copy-btn{background:var(--yellow);color:var(--navy);font-weight:900;border-radius:999px;padding:8px 14px;min-height:38px;font-size:.88rem;flex:none}
-.pay-card .bank-lines{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
-.pay-card .bank-lines span{color:var(--muted);font-weight:700;font-size:.88rem;line-height:1.45;word-break:break-all}
-.pay-card .bank-lines b{color:var(--ink)}
 .success p{white-space:pre-line}
 .summary{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:20px;position:sticky;top:0}
 .summary h3{margin-top:0}
@@ -458,19 +447,12 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
       </div>
       <div class="pay-grid">
         <div class="pay-card"><div class="mark" style="color:var(--green)">COD</div><h3>Cash on Delivery</h3><p>Pay in cash when your toy reaches your door. No advance payment needed.</p></div>
-        <div class="pay-card"><div class="mark" style="color:#00a651">easypaisa</div><h3>Easypaisa</h3><p>Pay from your Easypaisa account or app, then share the transaction ID and screenshot on WhatsApp.</p></div>
-        <div class="pay-card"><div class="mark" style="color:#d71920">JazzCash</div><h3>JazzCash</h3><p>Pay from your JazzCash account or app, then share the transaction ID and screenshot on WhatsApp.</p></div>
-        <div class="pay-card"><div class="mark" style="color:var(--blue)">Raqmi</div><h3>Bank Transfer</h3><p>Transfer the exact total from any Pakistani bank app, then share the reference number and screenshot on WhatsApp.</p>
-          <div class="bank-lines">
-            <span>Bank: <b>Raqmi</b> (Digital Current Account)</span>
-            <span>Account title: <b>Yasmeen Faheem</b></span>
-            <span>Account no: <b>020491050089</b></span>
-            <span>IBAN: <b>PK54 RQMI 0000 0204 9105 0089</b></span>
-          </div>
-          <button type="button" class="copy-btn" data-copy="PK54RQMI0000020491050089" data-copy-label="IBAN" style="margin-top:12px">Copy IBAN</button></div>
-        <div class="pay-card"><div class="mark" style="color:var(--pink)">Card</div><h3>Debit / Credit Card</h3><p>Choose card at checkout and confirm card payment with us on WhatsApp when your order is confirmed.</p></div>
+        <div class="pay-card"><div class="mark" style="color:#00a651">easypaisa</div><h3>Easypaisa</h3><p>At checkout, enter your Easypaisa account title and number. We share our payment details privately on WhatsApp, then you pay and send the transaction ID + screenshot.</p></div>
+        <div class="pay-card"><div class="mark" style="color:#d71920">JazzCash</div><h3>JazzCash</h3><p>At checkout, enter your JazzCash account title and number. We share our payment details privately on WhatsApp, then you pay and send the transaction ID + screenshot.</p></div>
+        <div class="pay-card"><div class="mark" style="color:var(--blue)">Bank</div><h3>Bank Transfer</h3><p>At checkout, enter your bank name, account title and IBAN / account number. We share our payment details privately on WhatsApp, then you transfer the exact total and send the reference number + screenshot.</p></div>
+        <div class="pay-card"><div class="mark" style="color:var(--pink)">Card</div><h3>Debit / Credit Card</h3><p>At checkout, enter the name on your card, card type and last 4 digits. We confirm card payment with you privately on WhatsApp.</p></div>
       </div>
-      <div class="pay-note">🔒 For bank transfer, pay to our <b>Raqmi</b> account above (Yasmeen Faheem · 020491050089 · IBAN PK54 RQMI 0000 0204 9105 0089) and send the screenshot / reference number on WhatsApp. For Easypaisa and JazzCash, our account details are shared with you on WhatsApp when your order is confirmed. We will <b>never</b> ask for your PIN, OTP or card CVV. Do not share those with anyone.</div>
+      <div class="pay-note">🔒 Our account details are <b>not shown on this website</b> — they are shared with you privately on WhatsApp when your order is confirmed. At checkout we ask for <b>your</b> payment details (account title, number / IBAN, transaction ID) so we can verify your payment and refund you if ever needed. We will <b>never</b> ask for your PIN, OTP, card CVV or full card number. Do not share those with anyone.</div>
     </div>
   </section>
 
@@ -501,8 +483,8 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
       <div class="policy-grid">
         <div class="policy-card"><h3>🚚 Delivery</h3><ul><li>Karachi: 1–2 days</li><li>Other cities: 3–7 days</li><li>Delivery charges are confirmed with you on WhatsApp before dispatch</li><li>Please keep your phone reachable for the rider</li></ul></div>
         <div class="policy-card"><h3>↩️ Returns &amp; refund</h3><ul><li>Returns and exchanges within 7 days</li><li>Refund is also available</li><li>Message us on WhatsApp 0340 2320338 to start a return</li></ul></div>
-        <div class="policy-card"><h3>🔒 Privacy</h3><p>Your name, phone and address are used only to confirm and deliver your order. This website does not store your details or your payment information — your order is sent to us on WhatsApp, and card details are never entered on this page.</p></div>
-        <div class="policy-card"><h3>📋 Terms</h3><ul><li>Every order is confirmed with you on WhatsApp before dispatch</li><li>For on-demand toys, price is confirmed before you pay</li><li>Online payment is confirmed once we receive your screenshot / transaction ID</li></ul></div>
+        <div class="policy-card"><h3>🔒 Privacy</h3><p>Your name, phone, address and the payment details you enter at checkout are used only to confirm, deliver and verify payment for your order. This website does not store anything — your order is sent to us on WhatsApp. Never enter your PIN, OTP, CVV or full card number anywhere.</p></div>
+        <div class="policy-card"><h3>📋 Terms</h3><ul><li>Every order is confirmed with you on WhatsApp before dispatch</li><li>For on-demand toys, price is confirmed before you pay</li><li>For online payment, our account details are shared privately on WhatsApp after your order is confirmed, and payment is confirmed once we receive your screenshot / transaction ID</li></ul></div>
       </div>
     </div>
   </section>
@@ -515,8 +497,8 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
         <details><summary>How do I order?</summary><p>Add toys to your bag and tap “Checkout”, fill your details and choose a payment method — or message us directly on WhatsApp 0340 2320338 with the toy name. We confirm your order on chat before dispatch.</p></details>
         <details><summary>How long does delivery take?</summary><p>Karachi: 1–2 days. Other cities in Pakistan: 3–7 days.</p></details>
         <details><summary>How can I pay?</summary><p>Cash on Delivery, Easypaisa, JazzCash, bank transfer or card — whichever is easiest for you. Choose your payment method at checkout.</p></details>
-        <details><summary>How does online payment work?</summary><p>At checkout, fill your name, phone, city and address and choose Easypaisa, JazzCash or bank transfer. For bank transfer, our account is shown right there: Raqmi (Digital Current Account), account title Yasmeen Faheem, account number 020491050089, IBAN PK54 RQMI 0000 0204 9105 0089 — transfer the exact total, place your order, then send us the payment screenshot and reference number on WhatsApp. For Easypaisa and JazzCash, we share our account details on WhatsApp when your order is confirmed. For card, we confirm the payment method with you on WhatsApp. We never ask for your PIN, OTP or CVV.</p></details>
-        <details><summary>What details do I need to enter at checkout?</summary><p>Your full name, mobile / WhatsApp number, city and complete delivery address. Email, area / landmark and order notes are optional. If you pay online, you can also add your sender number and transaction ID.</p></details>
+        <details><summary>How does online payment work?</summary><p>At checkout, fill your name, phone, city and address, choose Easypaisa, JazzCash, bank transfer or card, and enter your own payment details — account title and number for Easypaisa / JazzCash, bank name, account title and IBAN for bank transfer, or name on card, card type and last 4 digits for card. Place your order, and we share our account details with you privately on WhatsApp (they are not shown on this website). Then pay the exact total and send us the payment screenshot and transaction / reference ID on WhatsApp. We never ask for your PIN, OTP, CVV or full card number.</p></details>
+        <details><summary>What details do I need to enter at checkout?</summary><p>Your full name, mobile / WhatsApp number, city and complete delivery address. Email, area / landmark and order notes are optional. If you pay online, also enter your payment details: account title and number (Easypaisa / JazzCash), bank name, account title and IBAN / account number (bank transfer), or name on card, card type and last 4 digits (card) — plus your transaction ID if you have already paid.</p></details>
         <details><summary>How can I track my order?</summary><p>Message us on WhatsApp 0340 2320338 with your order number (shown after checkout, like TJ-20261220-1234) and we will update you right away.</p></details>
         <details><summary>What if I want to return or exchange?</summary><p>Returns and exchanges are accepted within 7 days, and a refund is also available. Message us on WhatsApp and we will sort it out.</p></details>
         <details><summary>I can't find the toy I want. Can you get it?</summary><p>Yes! Send us a photo or name of the toy on WhatsApp — order on demand is what we do. We will get it for you and confirm the price first.</p></details>
@@ -636,38 +618,49 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
               <p><b>Pay at your door.</b> Please keep the total amount ready in cash when the rider arrives. We will confirm your order on WhatsApp before dispatch.</p>
             </div>
             <div class="pay-panel" data-panel="Easypaisa">
-              <ol><li>Place your order below — it opens on WhatsApp.</li><li>We confirm your order and share our Easypaisa account details there.</li><li>Pay the exact total, then send the screenshot + transaction ID on WhatsApp.</li></ol>
+              <p><b>Enter your Easypaisa details</b> — we use them to verify your payment.</p>
               <div class="form-grid">
-                <label class="field">Your Easypaisa number <small>(optional)</small><input id="epNumber" type="tel" inputmode="tel" placeholder="03XX XXXXXXX"></label>
-                <label class="field">Transaction ID <small>(if already paid)</small><input id="epTid" type="text" placeholder="e.g. 12345678901"></label>
+                <label class="field">Account title *<input id="epTitle" type="text" autocomplete="name" placeholder="Name on your Easypaisa account"><span class="err">Please enter your Easypaisa account title.</span></label>
+                <label class="field">Your Easypaisa number *<input id="epNumber" type="tel" inputmode="tel" placeholder="03XX XXXXXXX"><span class="err">Please enter a valid Easypaisa number (03XX XXXXXXX).</span></label>
+                <label class="field full">Transaction ID <small>(if already paid)</small><input id="epTid" type="text" placeholder="e.g. 12345678901"></label>
               </div>
+              <ol style="margin-top:12px"><li>Place your order below — it opens on WhatsApp.</li><li>We confirm your order and share our payment details with you privately there.</li><li>Pay the exact total, then send the screenshot + transaction ID on WhatsApp.</li></ol>
             </div>
             <div class="pay-panel" data-panel="JazzCash">
-              <ol><li>Place your order below — it opens on WhatsApp.</li><li>We confirm your order and share our JazzCash account details there.</li><li>Pay the exact total, then send the screenshot + transaction ID on WhatsApp.</li></ol>
+              <p><b>Enter your JazzCash details</b> — we use them to verify your payment.</p>
               <div class="form-grid">
-                <label class="field">Your JazzCash number <small>(optional)</small><input id="jcNumber" type="tel" inputmode="tel" placeholder="03XX XXXXXXX"></label>
-                <label class="field">Transaction ID <small>(if already paid)</small><input id="jcTid" type="text" placeholder="e.g. 12345678901"></label>
+                <label class="field">Account title *<input id="jcTitle" type="text" autocomplete="name" placeholder="Name on your JazzCash account"><span class="err">Please enter your JazzCash account title.</span></label>
+                <label class="field">Your JazzCash number *<input id="jcNumber" type="tel" inputmode="tel" placeholder="03XX XXXXXXX"><span class="err">Please enter a valid JazzCash number (03XX XXXXXXX).</span></label>
+                <label class="field full">Transaction ID <small>(if already paid)</small><input id="jcTid" type="text" placeholder="e.g. 12345678901"></label>
               </div>
+              <ol style="margin-top:12px"><li>Place your order below — it opens on WhatsApp.</li><li>We confirm your order and share our payment details with you privately there.</li><li>Pay the exact total, then send the screenshot + transaction ID on WhatsApp.</li></ol>
             </div>
             <div class="pay-panel" data-panel="Bank Transfer">
-              <div class="bank-box">
-                <h4>🏦 Pay to this account</h4>
-                <div class="bank-row"><span class="k">Bank</span><span class="v">Raqmi<small>Digital Current Account</small></span></div>
-                <div class="bank-row"><span class="k">Account title</span><span class="v">Yasmeen Faheem</span></div>
-                <div class="bank-row"><span class="k">Account number</span><span class="v">020491050089</span>
-                  <button type="button" class="copy-btn" data-copy="020491050089" data-copy-label="Account number">Copy</button></div>
-                <div class="bank-row"><span class="k">IBAN</span><span class="v">PK54 RQMI 0000 0204 9105 0089</span>
-                  <button type="button" class="copy-btn" data-copy="PK54RQMI0000020491050089" data-copy-label="IBAN">Copy IBAN</button></div>
-              </div>
-              <ol><li>Transfer the exact order total to the Raqmi account above from any Pakistani bank app.</li><li>Place your order below — it opens on WhatsApp.</li><li>Send the payment screenshot + reference number on WhatsApp so we can confirm your order.</li></ol>
+              <p><b>Enter your bank details</b> — we use them to verify your payment and for any refund.</p>
               <div class="form-grid">
-                <label class="field">Your bank name <small>(optional)</small><input id="bankName" type="text" placeholder="e.g. Meezan Bank"></label>
-                <label class="field">Account title <small>(optional)</small><input id="bankTitle" type="text" placeholder="Name on your account"></label>
+                <label class="field">Your bank name *<input id="bankName" type="text" placeholder="e.g. Meezan Bank"><span class="err">Please enter your bank name.</span></label>
+                <label class="field">Account title *<input id="bankTitle" type="text" autocomplete="name" placeholder="Name on your bank account"><span class="err">Please enter your account title.</span></label>
+                <label class="field full">Your IBAN / account number *<input id="bankIban" type="text" inputmode="text" autocomplete="off" placeholder="PKXX XXXX XXXX XXXX XXXX XXXX"><span class="err">Please enter a valid IBAN (PK + 22 characters) or account number.</span></label>
                 <label class="field full">Transaction / reference ID <small>(if already paid)</small><input id="bankTid" type="text" placeholder="Reference number from your bank app"></label>
               </div>
+              <ol style="margin-top:12px"><li>Place your order below — it opens on WhatsApp.</li><li>We confirm your order and share our bank details with you privately there.</li><li>Transfer the exact total, then send the screenshot + reference number on WhatsApp.</li></ol>
             </div>
             <div class="pay-panel" data-panel="Debit / Credit Card">
-              <p><b>Card payment.</b> Place your order below and we will confirm on WhatsApp how to complete your card payment. Never enter your card number on this page or in chat — we will never ask for your card number, PIN, OTP or CVV.</p>
+              <p><b>Enter your card details</b> — only the name, type and last 4 digits. Never enter your full card number, PIN, OTP or CVV anywhere; we will never ask for them.</p>
+              <div class="form-grid">
+                <label class="field">Name on card *<input id="cardName" type="text" autocomplete="cc-name" placeholder="Name printed on your card"><span class="err">Please enter the name on your card.</span></label>
+                <label class="field">Card type *
+                  <select id="cardType">
+                    <option value="">Select card type</option>
+                    <option>Visa</option>
+                    <option>Mastercard</option>
+                    <option>PayPak</option>
+                    <option>UnionPay</option>
+                  </select>
+                  <span class="err">Please select your card type.</span></label>
+                <label class="field">Last 4 digits of card *<input id="cardLast4" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="e.g. 1234"><span class="err">Please enter only the last 4 digits of your card.</span></label>
+              </div>
+              <ol style="margin-top:12px"><li>Place your order below — it opens on WhatsApp.</li><li>We confirm your order and how to complete your card payment privately there.</li></ol>
             </div>
           </div>
 
@@ -914,20 +907,6 @@ function showPayPanel(){
 }
 document.getElementById("payOptions").addEventListener("change", showPayPanel);
 
-document.addEventListener("click", function(e){
-  var b = e.target.closest("[data-copy]"); if(!b) return;
-  var text = b.dataset.copy, label = b.dataset.copyLabel || "Details";
-  function done(){ toast(label + " copied ✓"); }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-  } else fallback();
-  function fallback(){
-    var ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta);
-    ta.select(); try{ document.execCommand("copy"); done(); }catch(err){}
-    document.body.removeChild(ta);
-  }
-});
 
 function renderSummary(){
   var ids = Object.keys(state.bag);
@@ -960,16 +939,35 @@ function markField(id, ok){
   if(f) f.classList.toggle("invalid", !ok);
   return ok;
 }
+function validMobile(id){ return /^(\+92|0)?3\d{9}$/.test(val(id).replace(/[\s-]/g, "")); }
+function validIbanOrAccount(v){
+  var t = v.replace(/[\s-]/g, "").toUpperCase();
+  if(/^PK/.test(t)) return /^PK\d{2}[A-Z]{4}\d{16}$/.test(t);
+  return /^\d{8,24}$/.test(t);
+}
 function validateCheckout(){
-  var phone = val("coPhone").replace(/[\s-]/g, "");
   var email = val("coEmail");
   var checks = [
     ["coName", val("coName").length >= 3],
-    ["coPhone", /^(\+92|0)?3\d{9}$/.test(phone)],
+    ["coPhone", validMobile("coPhone")],
     ["coEmail", !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],
     ["coCity", val("coCity").length >= 2],
     ["coAddress", val("coAddress").length >= 10]
   ];
+  var pay = selectedPay();
+  if(pay === "Easypaisa"){
+    checks.push(["epTitle", val("epTitle").length >= 3], ["epNumber", validMobile("epNumber")]);
+  } else if(pay === "JazzCash"){
+    checks.push(["jcTitle", val("jcTitle").length >= 3], ["jcNumber", validMobile("jcNumber")]);
+  } else if(pay === "Bank Transfer"){
+    checks.push(["bankName", val("bankName").length >= 2],
+      ["bankTitle", val("bankTitle").length >= 3],
+      ["bankIban", validIbanOrAccount(val("bankIban"))]);
+  } else if(pay === "Debit / Credit Card"){
+    checks.push(["cardName", val("cardName").length >= 3],
+      ["cardType", val("cardType").length > 0],
+      ["cardLast4", /^\d{4}$/.test(val("cardLast4"))]);
+  }
   var firstBad = null;
   checks.forEach(function(c){
     if(!markField(c[0], c[1]) && !firstBad) firstBad = c[0];
@@ -981,29 +979,45 @@ function validateCheckout(){
   }
   return true;
 }
-["coName","coPhone","coEmail","coCity","coAddress"].forEach(function(id){
+["coName","coPhone","coEmail","coCity","coAddress","epTitle","epNumber",
+ "jcTitle","jcNumber","bankName","bankTitle","bankIban","cardName","cardLast4"].forEach(function(id){
   document.getElementById(id).addEventListener("input", function(){
     this.closest(".field").classList.remove("invalid");
   });
+});
+document.getElementById("cardType").addEventListener("change", function(){
+  this.closest(".field").classList.remove("invalid");
+});
+document.getElementById("cardLast4").addEventListener("input", function(){
+  this.value = this.value.replace(/\D/g, "").slice(0, 4);
+});
+document.getElementById("bankIban").addEventListener("input", function(){
+  var t = this.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 24);
+  this.value = t.replace(/(.{4})/g, "$1 ").trim();
 });
 
 function payExtraLines(pay){
   var lines = [];
   if(pay === "Easypaisa"){
-    if(val("epNumber")) lines.push("Sender Easypaisa number: " + val("epNumber"));
+    lines.push("Mera Easypaisa account title: " + val("epTitle"));
+    lines.push("Mera Easypaisa number: " + val("epNumber"));
     if(val("epTid")) lines.push("Transaction ID: " + val("epTid"));
-    if(!val("epTid")) lines.push("Payment: account details chahiyein, phir screenshot + transaction ID bhej dunga/dungi.");
+    if(!val("epTid")) lines.push("Payment: apni Easypaisa details bhej dein, phir payment kar ke screenshot + transaction ID bhej dunga/dungi.");
   } else if(pay === "JazzCash"){
-    if(val("jcNumber")) lines.push("Sender JazzCash number: " + val("jcNumber"));
+    lines.push("Mera JazzCash account title: " + val("jcTitle"));
+    lines.push("Mera JazzCash number: " + val("jcNumber"));
     if(val("jcTid")) lines.push("Transaction ID: " + val("jcTid"));
-    if(!val("jcTid")) lines.push("Payment: account details chahiyein, phir screenshot + transaction ID bhej dunga/dungi.");
+    if(!val("jcTid")) lines.push("Payment: apni JazzCash details bhej dein, phir payment kar ke screenshot + transaction ID bhej dunga/dungi.");
   } else if(pay === "Bank Transfer"){
-    lines.push("Paid to: Raqmi — Yasmeen Faheem (020491050089)");
-    if(val("bankName")) lines.push("Sender bank: " + val("bankName"));
-    if(val("bankTitle")) lines.push("Sender account title: " + val("bankTitle"));
+    lines.push("Mera bank: " + val("bankName"));
+    lines.push("Mera account title: " + val("bankTitle"));
+    lines.push("Mera IBAN / account number: " + val("bankIban"));
     if(val("bankTid")) lines.push("Transaction / reference ID: " + val("bankTid"));
-    if(!val("bankTid")) lines.push("Payment: Raqmi account par transfer kar ke screenshot + reference ID bhej dunga/dungi.");
+    if(!val("bankTid")) lines.push("Payment: apni bank details bhej dein, phir transfer kar ke screenshot + reference ID bhej dunga/dungi.");
   } else if(pay === "Debit / Credit Card"){
+    lines.push("Name on card: " + val("cardName"));
+    lines.push("Card type: " + val("cardType"));
+    lines.push("Card last 4 digits: " + val("cardLast4"));
     lines.push("Payment: card se pay karna hai, tareeqa confirm kar dein.");
   } else {
     lines.push("Payment: cash delivery par dunga/dungi.");
@@ -1044,9 +1058,7 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e){
     ? "Last step: tap below to send your order on WhatsApp. We will confirm it there, and you pay cash when your toys arrive."
     : pay === "Debit / Credit Card"
     ? "Last step: tap below to send your order on WhatsApp. We will confirm it there and confirm how to complete your card payment."
-    : pay === "Bank Transfer"
-    ? "Last step: tap below to send your order on WhatsApp, then transfer the total to our bank account and send the screenshot + reference number there.\n\nBank: Raqmi (Digital Current Account)\nAccount title: Yasmeen Faheem\nAccount number: 020491050089\nIBAN: PK54 RQMI 0000 0204 9105 0089"
-    : "Last step: tap below to send your order on WhatsApp. We will confirm it there and share our " + pay + " account details — then you pay and send the screenshot + transaction ID.";
+    : "Last step: tap below to send your order on WhatsApp. We will confirm it there and share our " + pay + " payment details with you privately — then you pay the exact total and send the screenshot + transaction / reference ID.";
   document.getElementById("successText").textContent = next;
   document.getElementById("checkoutFormView").style.display = "none";
   document.getElementById("checkoutSuccessView").style.display = "";
