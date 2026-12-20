@@ -191,9 +191,11 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
 .overlay{position:fixed;inset:0;background:rgba(4,24,48,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
 .overlay.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:var(--surface);z-index:70;
-  transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;display:flex;flex-direction:column;
+  display:none;flex-direction:column;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.drawer.show{transform:none;visibility:visible;transition:transform .25s}
+.drawer.show{display:flex;animation:drawerIn .25s ease}
+@keyframes drawerIn{from{transform:translateX(105%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.drawer.show{animation:none}}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:2px solid var(--line)}
 .drawer-head h2{font-size:1.4rem}
 .x{width:42px;height:42px;border-radius:50%;background:var(--soft-pink);font-size:1.15rem;font-weight:900;display:grid;place-items:center}
@@ -229,6 +231,98 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
   transform:translate(-50%,90px);background:var(--navy);color:#fff;font-weight:900;border-radius:999px;
   padding:14px 22px;z-index:90;transition:transform .25s;box-shadow:0 16px 34px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
+
+/* payment / about / policies */
+.pay-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pay-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px 18px}
+.pay-card .mark{font-family:"Baloo 2";font-weight:800;font-size:1.25rem;margin-bottom:8px}
+.pay-card h3{font-size:1.05rem;margin-bottom:5px}
+.pay-card p{margin:0;color:var(--muted);font-weight:700;line-height:1.5;font-size:.93rem}
+.pay-note{margin-top:16px;background:var(--soft-yellow);border:2px solid var(--line);border-radius:18px;padding:16px 20px;font-weight:800;line-height:1.55}
+@media(max-width:980px){.pay-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.pay-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.pay-grid{grid-template-columns:1fr}}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+.about-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:28px}
+.about-card p{color:var(--muted);font-weight:700;line-height:1.65;margin:0 0 14px}
+.about-card p:last-child{margin-bottom:0}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-point{border-radius:var(--radius);padding:22px 18px;font-weight:800;line-height:1.45}
+.about-point b{font-family:"Baloo 2";font-size:1.35rem;display:block;margin-bottom:4px}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+.policy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.policy-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px 18px}
+.policy-card h3{font-size:1.08rem;margin-bottom:8px}
+.policy-card p,.policy-card li{color:var(--muted);font-weight:700;line-height:1.55;font-size:.94rem}
+.policy-card ul{margin:0;padding-left:18px}
+@media(max-width:900px){.policy-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.policy-grid{grid-template-columns:1fr}}
+
+/* checkout */
+.checkout-modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:14px}
+.checkout-modal.show{display:grid}
+.checkout-card{background:var(--surface);border-radius:28px;max-width:1020px;width:100%;max-height:94dvh;overflow:auto;position:relative;padding:28px}
+.checkout-card h2{font-size:1.9rem;margin-bottom:4px}
+.checkout-sub{color:var(--muted);font-weight:700;margin:0 0 20px;line-height:1.5}
+.co-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.co-steps span{background:var(--soft-blue);border-radius:999px;padding:8px 14px;font-weight:900;font-size:.88rem}
+.co-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:start}
+.co-grid h3{font-size:1.2rem;margin:22px 0 12px}
+.co-grid h3:first-child{margin-top:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:900;font-size:.92rem}
+.field.full{grid-column:1/-1}
+.field small{color:var(--muted);font-weight:700}
+.field input,.field textarea,.field select{border:2px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:14px;padding:13px 14px;font:inherit;font-weight:700;min-height:50px;width:100%}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:3px solid var(--soft-blue);border-color:var(--blue)}
+.field .err{display:none;color:var(--pink);font-size:.85rem}
+.field.invalid input,.field.invalid textarea{border-color:var(--pink)}
+.field.invalid .err{display:block}
+.pay-options{display:grid;gap:10px}
+.pay-option{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:18px;padding:15px 16px;cursor:pointer;background:var(--bg)}
+.pay-option:has(input:checked){border-color:var(--pink);background:var(--soft-pink)}
+.pay-option input{width:22px;height:22px;margin-top:2px;accent-color:var(--pink);flex:none}
+.pay-option b{display:block;font-size:1rem}
+.pay-option span{color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.45;display:block;margin-top:2px}
+.pay-panel{display:none;background:var(--soft-blue);border-radius:18px;padding:16px;margin-top:12px}
+.pay-panel.show{display:block}
+.pay-panel p,.pay-panel li{font-weight:700;line-height:1.55;color:var(--ink)}
+.pay-panel p{margin:0 0 10px}.pay-panel ol{margin:0 0 12px;padding-left:20px}
+.bank-box{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.bank-box h4{font-family:"Baloo 2";font-size:1.08rem;margin:0 0 10px}
+.bank-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.bank-row:first-of-type{border-top:0}
+.bank-row .k{color:var(--muted);font-weight:800;font-size:.88rem}
+.bank-row .v{font-weight:900;letter-spacing:.02em;word-break:break-all;text-align:right}
+.bank-row .v small{display:block;color:var(--muted);font-weight:800;letter-spacing:0}
+.copy-btn{background:var(--yellow);color:var(--navy);font-weight:900;border-radius:999px;padding:8px 14px;min-height:38px;font-size:.88rem;flex:none}
+.pay-card .bank-lines{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
+.pay-card .bank-lines span{color:var(--muted);font-weight:700;font-size:.88rem;line-height:1.45;word-break:break-all}
+.pay-card .bank-lines b{color:var(--ink)}
+.success p{white-space:pre-line}
+.summary{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:20px;position:sticky;top:0}
+.summary h3{margin-top:0}
+.sum-item{display:flex;justify-content:space-between;gap:14px;font-weight:800;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.sum-item span:last-child{white-space:nowrap}
+.sum-row{display:flex;justify-content:space-between;gap:14px;font-weight:800;padding:8px 0;color:var(--muted)}
+.sum-total{display:flex;justify-content:space-between;gap:14px;font-family:"Baloo 2";font-weight:800;font-size:1.35rem;
+  padding-top:12px;margin-top:6px;border-top:2px solid var(--line)}
+.summary .note{color:var(--muted);font-weight:700;font-size:.9rem;line-height:1.5}
+.place-btn{width:100%;justify-content:center;margin-top:16px}
+.secure-note{text-align:center;color:var(--muted);font-weight:800;font-size:.88rem;margin:12px 0 0;line-height:1.5}
+.success{text-align:center;max-width:640px;margin:0 auto;padding:12px 0 6px}
+.success .tick{width:76px;height:76px;border-radius:50%;background:var(--soft-green);color:var(--green);
+  display:grid;place-items:center;font-size:2.2rem;font-weight:900;margin:0 auto 16px}
+.success p{color:var(--muted);font-weight:700;line-height:1.6}
+.order-id{display:inline-block;background:var(--soft-yellow);border-radius:999px;padding:9px 18px;font-weight:900;margin:6px 0 10px}
+.success-actions{display:grid;gap:10px;margin-top:20px}
+.success-actions .btn{justify-content:center;width:100%}
+.btn-outline{background:var(--surface);border:2px solid var(--line);color:var(--ink)}
+@media(max-width:820px){.co-grid{grid-template-columns:1fr}.summary{position:static}.checkout-card{padding:22px 18px}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+
 .wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   z-index:50;background:#22b45e;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;
   padding:14px 20px;min-height:52px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 14px 30px rgba(34,180,94,.4)}
@@ -236,7 +330,7 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
 </head>
 <body>
 
-<div class="topbar">Karachi delivery <b>1–2 days</b> · All Pakistan <b>3–7 days</b> · <b>Cash on Delivery</b> available</div>
+<div class="topbar">Karachi delivery <b>1–2 days</b> · All Pakistan <b>3–7 days</b> · <b>COD · Easypaisa · JazzCash · Bank · Card</b></div>
 
 <header>
   <div class="wrap nav">
@@ -244,6 +338,8 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
     <nav class="navlinks" aria-label="Main">
       <a href="#shop">Shop Toys</a>
       <a href="#ages">Shop by Age</a>
+      <a href="#payment">Payment</a>
+      <a href="#about">About</a>
       <a href="#why">Why Toy &amp; Joy</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -268,6 +364,7 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
         </div>
         <div class="trust">
           <span>💵 Cash on Delivery</span>
+          <span>📱 Easypaisa &amp; JazzCash</span>
           <span>🚚 Karachi 1–2 days</span>
           <span>↩️ 7-day returns &amp; exchange</span>
         </div>
@@ -302,7 +399,7 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
   <section id="shop">
     <div class="wrap">
       <div class="sec-head">
-        <div><h2>Shop toys 🧸</h2><p>Tap a toy to see details. Add to your bag and order in one tap on WhatsApp — pay cash when it arrives.</p></div>
+        <div><h2>Shop toys 🧸</h2><p>Tap a toy to see details. Add to your bag, fill the checkout form, and pay by Cash on Delivery, Easypaisa, JazzCash, bank transfer or card.</p></div>
       </div>
       <div class="controls">
         <label class="search">
@@ -328,8 +425,8 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
       <h2>Ordering is <span>super easy</span> 💬</h2>
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Pick your toys</h3><p>Add the toys you like to your bag — or just screenshot the one you want.</p></div>
-        <div class="step"><div class="num">2</div><h3>Send on WhatsApp</h3><p>One tap sends your order to us on WhatsApp 0340 2320338. We confirm it with you.</p></div>
-        <div class="step"><div class="num">3</div><h3>Pay at your door</h3><p>Cash on Delivery, Easypaisa, JazzCash, bank transfer or card — your choice.</p></div>
+        <div class="step"><div class="num">2</div><h3>Checkout</h3><p>Fill your name, phone, city and address, then choose how you want to pay.</p></div>
+        <div class="step"><div class="num">3</div><h3>Pay your way</h3><p>Cash on Delivery, Easypaisa, JazzCash, bank transfer or card. Your order is confirmed on WhatsApp 0340 2320338.</p></div>
       </div>
       <a class="btn btn-wa" href="https://wa.me/923402320338?text=Assalamualaikum!%20Mujhe%20Toy%20%26%20Joy%20se%20toy%20order%20karna%20hai." target="_blank" rel="noopener">Chat with us on WhatsApp</a>
     </div>
@@ -352,14 +449,75 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
     </div>
   </section>
 
+
+  <!-- PAYMENT -->
+  <section id="payment">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>Payment methods 💳</h2><p>Pay the way that is easiest for you — at checkout you will choose one of these, just like other online stores.</p></div>
+      </div>
+      <div class="pay-grid">
+        <div class="pay-card"><div class="mark" style="color:var(--green)">COD</div><h3>Cash on Delivery</h3><p>Pay in cash when your toy reaches your door. No advance payment needed.</p></div>
+        <div class="pay-card"><div class="mark" style="color:#00a651">easypaisa</div><h3>Easypaisa</h3><p>Pay from your Easypaisa account or app, then share the transaction ID and screenshot on WhatsApp.</p></div>
+        <div class="pay-card"><div class="mark" style="color:#d71920">JazzCash</div><h3>JazzCash</h3><p>Pay from your JazzCash account or app, then share the transaction ID and screenshot on WhatsApp.</p></div>
+        <div class="pay-card"><div class="mark" style="color:var(--blue)">Raqmi</div><h3>Bank Transfer</h3><p>Transfer the exact total from any Pakistani bank app, then share the reference number and screenshot on WhatsApp.</p>
+          <div class="bank-lines">
+            <span>Bank: <b>Raqmi</b> (Digital Current Account)</span>
+            <span>Account title: <b>Yasmeen Faheem</b></span>
+            <span>Account no: <b>020491050089</b></span>
+            <span>IBAN: <b>PK54 RQMI 0000 0204 9105 0089</b></span>
+          </div>
+          <button type="button" class="copy-btn" data-copy="PK54RQMI0000020491050089" data-copy-label="IBAN" style="margin-top:12px">Copy IBAN</button></div>
+        <div class="pay-card"><div class="mark" style="color:var(--pink)">Card</div><h3>Debit / Credit Card</h3><p>Choose card at checkout and confirm card payment with us on WhatsApp when your order is confirmed.</p></div>
+      </div>
+      <div class="pay-note">🔒 For bank transfer, pay to our <b>Raqmi</b> account above (Yasmeen Faheem · 020491050089 · IBAN PK54 RQMI 0000 0204 9105 0089) and send the screenshot / reference number on WhatsApp. For Easypaisa and JazzCash, our account details are shared with you on WhatsApp when your order is confirmed. We will <b>never</b> ask for your PIN, OTP or card CVV. Do not share those with anyone.</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>About Toy &amp; Joy 🧸</h2></div></div>
+      <div class="about-grid">
+        <div class="about-card">
+          <p><b>Little Toys, Big Joys!</b> Toy &amp; Joy is a Karachi toy shop for babies and kids up to 15 — cars, games, creative kits, learning toys and baby favourites, picked for real play value.</p>
+          <p>Can't find the toy you want on the shelf? Send us its photo or name on WhatsApp — order on demand is what we do. We get it for you and confirm the price before you pay.</p>
+          <p>Order online with Cash on Delivery, Easypaisa, JazzCash, bank transfer or card, or simply message us on WhatsApp <b>0340 2320338</b> / email <b>toyandjoy007@gmail.com</b>.</p>
+        </div>
+        <div class="about-points">
+          <div class="about-point" style="background:var(--soft-pink)"><b>0–15 years</b>Toys for babies, toddlers and older kids</div>
+          <div class="about-point" style="background:var(--soft-yellow)"><b>Karachi 1–2 days</b>Fast delivery in our home city</div>
+          <div class="about-point" style="background:var(--soft-blue)"><b>Pakistan 3–7 days</b>Delivered to every city in Pakistan</div>
+          <div class="about-point" style="background:var(--soft-green)"><b>7-day returns</b>Returns, exchange and refund available</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLICIES -->
+  <section id="policies">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Delivery, returns &amp; policies 📦</h2></div></div>
+      <div class="policy-grid">
+        <div class="policy-card"><h3>🚚 Delivery</h3><ul><li>Karachi: 1–2 days</li><li>Other cities: 3–7 days</li><li>Delivery charges are confirmed with you on WhatsApp before dispatch</li><li>Please keep your phone reachable for the rider</li></ul></div>
+        <div class="policy-card"><h3>↩️ Returns &amp; refund</h3><ul><li>Returns and exchanges within 7 days</li><li>Refund is also available</li><li>Message us on WhatsApp 0340 2320338 to start a return</li></ul></div>
+        <div class="policy-card"><h3>🔒 Privacy</h3><p>Your name, phone and address are used only to confirm and deliver your order. This website does not store your details or your payment information — your order is sent to us on WhatsApp, and card details are never entered on this page.</p></div>
+        <div class="policy-card"><h3>📋 Terms</h3><ul><li>Every order is confirmed with you on WhatsApp before dispatch</li><li>For on-demand toys, price is confirmed before you pay</li><li>Online payment is confirmed once we receive your screenshot / transaction ID</li></ul></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq" style="padding-bottom:10px">
     <div class="wrap">
       <div class="sec-head"><div><h2>Questions? 💡</h2></div></div>
       <div class="faq">
-        <details><summary>How do I order?</summary><p>Add toys to your bag and tap “Order on WhatsApp”, or message us directly on WhatsApp 0340 2320338 with the toy name. We confirm your order on chat before dispatch.</p></details>
+        <details><summary>How do I order?</summary><p>Add toys to your bag and tap “Checkout”, fill your details and choose a payment method — or message us directly on WhatsApp 0340 2320338 with the toy name. We confirm your order on chat before dispatch.</p></details>
         <details><summary>How long does delivery take?</summary><p>Karachi: 1–2 days. Other cities in Pakistan: 3–7 days.</p></details>
-        <details><summary>How can I pay?</summary><p>Cash on Delivery, Easypaisa, JazzCash, bank transfer or card — whichever is easiest for you.</p></details>
+        <details><summary>How can I pay?</summary><p>Cash on Delivery, Easypaisa, JazzCash, bank transfer or card — whichever is easiest for you. Choose your payment method at checkout.</p></details>
+        <details><summary>How does online payment work?</summary><p>At checkout, fill your name, phone, city and address and choose Easypaisa, JazzCash or bank transfer. For bank transfer, our account is shown right there: Raqmi (Digital Current Account), account title Yasmeen Faheem, account number 020491050089, IBAN PK54 RQMI 0000 0204 9105 0089 — transfer the exact total, place your order, then send us the payment screenshot and reference number on WhatsApp. For Easypaisa and JazzCash, we share our account details on WhatsApp when your order is confirmed. For card, we confirm the payment method with you on WhatsApp. We never ask for your PIN, OTP or CVV.</p></details>
+        <details><summary>What details do I need to enter at checkout?</summary><p>Your full name, mobile / WhatsApp number, city and complete delivery address. Email, area / landmark and order notes are optional. If you pay online, you can also add your sender number and transaction ID.</p></details>
+        <details><summary>How can I track my order?</summary><p>Message us on WhatsApp 0340 2320338 with your order number (shown after checkout, like TJ-20261220-1234) and we will update you right away.</p></details>
         <details><summary>What if I want to return or exchange?</summary><p>Returns and exchanges are accepted within 7 days, and a refund is also available. Message us on WhatsApp and we will sort it out.</p></details>
         <details><summary>I can't find the toy I want. Can you get it?</summary><p>Yes! Send us a photo or name of the toy on WhatsApp — order on demand is what we do. We will get it for you and confirm the price first.</p></details>
       </div>
@@ -379,6 +537,9 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
         <a href="https://wa.me/923402320338" target="_blank" rel="noopener">WhatsApp: 0340 2320338</a>
         <a href="mailto:toyandjoy007@gmail.com">toyandjoy007@gmail.com</a>
         <a href="#shop">Shop toys</a>
+        <a href="#payment">Payment methods</a>
+        <a href="#about">About Toy &amp; Joy</a>
+        <a href="#policies">Delivery, returns &amp; policies</a>
         <a href="#faq">FAQ</a>
       </div>
       <div>
@@ -388,7 +549,7 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
         <a href="https://www.facebook.com/toyandjoy7" target="_blank" rel="noopener">Facebook · Toy &amp; Joy</a>
       </div>
     </div>
-    <div class="copy"><span>© 2026 Toy &amp; Joy, Karachi</span><span>Cash on Delivery · Karachi 1–2 days · Pakistan 3–7 days</span></div>
+    <div class="copy"><span>© 2026 Toy &amp; Joy, Karachi</span><span>COD · Easypaisa · JazzCash · Bank · Card · Karachi 1–2 days · Pakistan 3–7 days</span></div>
   </div>
 </footer>
 
@@ -404,13 +565,142 @@ footer{background:var(--navy);color:#dbe7f5;margin-top:64px;padding:46px 0 30px}
   <div class="bag-items" id="bagItems"></div>
   <div class="drawer-foot">
     <div class="total-row"><span>Total</span><span id="bagTotal">Rs 0</span></div>
-    <p>Delivery confirmed on WhatsApp. Pay Cash on Delivery, Easypaisa, JazzCash, bank or card.</p>
-    <button class="btn btn-wa" id="checkout">Order on WhatsApp →</button>
+    <p>Delivery charges confirmed on WhatsApp before dispatch.</p>
+    <button class="btn btn-pink" id="checkout" style="margin-bottom:10px">Checkout →</button>
+    <button class="btn btn-wa" id="quickWa">Quick order on WhatsApp</button>
   </div>
 </aside>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="modal-card" id="modalCard"></div>
+</div>
+
+
+<div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="checkout-card">
+    <button class="x" id="checkoutX" aria-label="Close checkout" style="position:absolute;top:16px;right:16px;z-index:2">✕</button>
+
+    <div id="checkoutFormView">
+      <h2>Checkout 🛍️</h2>
+      <p class="checkout-sub">Fill your details, choose how to pay, and place your order — just like other online stores.</p>
+      <div class="co-steps"><span>1 · Your details</span><span>2 · Payment method</span><span>3 · Place order</span></div>
+
+      <form id="checkoutForm" novalidate>
+        <div class="co-grid">
+          <div>
+            <h3>Your details</h3>
+            <div class="form-grid">
+              <label class="field">Full name *
+                <input id="coName" type="text" autocomplete="name" placeholder="e.g. Ahmed Khan">
+                <span class="err">Please enter your full name.</span>
+              </label>
+              <label class="field">Mobile / WhatsApp number *
+                <input id="coPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="03XX XXXXXXX">
+                <span class="err">Please enter a valid Pakistani mobile number (03XX XXXXXXX).</span>
+              </label>
+              <label class="field">Email <small>(optional)</small>
+                <input id="coEmail" type="email" autocomplete="email" placeholder="you@example.com">
+                <span class="err">Please enter a valid email, or leave it empty.</span>
+              </label>
+              <label class="field">City *
+                <input id="coCity" type="text" autocomplete="address-level2" placeholder="e.g. Karachi">
+                <span class="err">Please enter your city.</span>
+              </label>
+              <label class="field full">Complete delivery address *
+                <textarea id="coAddress" autocomplete="street-address" placeholder="House / flat, street, area — full address for the rider"></textarea>
+                <span class="err">Please enter your complete delivery address.</span>
+              </label>
+              <label class="field">Area / landmark <small>(optional)</small>
+                <input id="coArea" type="text" placeholder="e.g. Near main bazaar">
+              </label>
+              <label class="field">Order notes <small>(optional)</small>
+                <input id="coNotes" type="text" placeholder="Gift wrap, colour choice, timing…">
+              </label>
+            </div>
+
+            <h3>Payment method</h3>
+            <div class="pay-options" id="payOptions">
+              <label class="pay-option"><input type="radio" name="pay" value="Cash on Delivery (COD)" checked>
+                <span><b>💵 Cash on Delivery (COD)</b><span>Pay in cash when your order arrives at your door.</span></span></label>
+              <label class="pay-option"><input type="radio" name="pay" value="Easypaisa">
+                <span><b>📱 Easypaisa</b><span>Pay online from your Easypaisa account / app.</span></span></label>
+              <label class="pay-option"><input type="radio" name="pay" value="JazzCash">
+                <span><b>📱 JazzCash</b><span>Pay online from your JazzCash account / app.</span></span></label>
+              <label class="pay-option"><input type="radio" name="pay" value="Bank Transfer">
+                <span><b>🏦 Bank Transfer</b><span>Transfer from any Pakistani bank app.</span></span></label>
+              <label class="pay-option"><input type="radio" name="pay" value="Debit / Credit Card">
+                <span><b>💳 Debit / Credit Card</b><span>Confirm card payment with us on WhatsApp.</span></span></label>
+            </div>
+
+            <div class="pay-panel" data-panel="Cash on Delivery (COD)">
+              <p><b>Pay at your door.</b> Please keep the total amount ready in cash when the rider arrives. We will confirm your order on WhatsApp before dispatch.</p>
+            </div>
+            <div class="pay-panel" data-panel="Easypaisa">
+              <ol><li>Place your order below — it opens on WhatsApp.</li><li>We confirm your order and share our Easypaisa account details there.</li><li>Pay the exact total, then send the screenshot + transaction ID on WhatsApp.</li></ol>
+              <div class="form-grid">
+                <label class="field">Your Easypaisa number <small>(optional)</small><input id="epNumber" type="tel" inputmode="tel" placeholder="03XX XXXXXXX"></label>
+                <label class="field">Transaction ID <small>(if already paid)</small><input id="epTid" type="text" placeholder="e.g. 12345678901"></label>
+              </div>
+            </div>
+            <div class="pay-panel" data-panel="JazzCash">
+              <ol><li>Place your order below — it opens on WhatsApp.</li><li>We confirm your order and share our JazzCash account details there.</li><li>Pay the exact total, then send the screenshot + transaction ID on WhatsApp.</li></ol>
+              <div class="form-grid">
+                <label class="field">Your JazzCash number <small>(optional)</small><input id="jcNumber" type="tel" inputmode="tel" placeholder="03XX XXXXXXX"></label>
+                <label class="field">Transaction ID <small>(if already paid)</small><input id="jcTid" type="text" placeholder="e.g. 12345678901"></label>
+              </div>
+            </div>
+            <div class="pay-panel" data-panel="Bank Transfer">
+              <div class="bank-box">
+                <h4>🏦 Pay to this account</h4>
+                <div class="bank-row"><span class="k">Bank</span><span class="v">Raqmi<small>Digital Current Account</small></span></div>
+                <div class="bank-row"><span class="k">Account title</span><span class="v">Yasmeen Faheem</span></div>
+                <div class="bank-row"><span class="k">Account number</span><span class="v">020491050089</span>
+                  <button type="button" class="copy-btn" data-copy="020491050089" data-copy-label="Account number">Copy</button></div>
+                <div class="bank-row"><span class="k">IBAN</span><span class="v">PK54 RQMI 0000 0204 9105 0089</span>
+                  <button type="button" class="copy-btn" data-copy="PK54RQMI0000020491050089" data-copy-label="IBAN">Copy IBAN</button></div>
+              </div>
+              <ol><li>Transfer the exact order total to the Raqmi account above from any Pakistani bank app.</li><li>Place your order below — it opens on WhatsApp.</li><li>Send the payment screenshot + reference number on WhatsApp so we can confirm your order.</li></ol>
+              <div class="form-grid">
+                <label class="field">Your bank name <small>(optional)</small><input id="bankName" type="text" placeholder="e.g. Meezan Bank"></label>
+                <label class="field">Account title <small>(optional)</small><input id="bankTitle" type="text" placeholder="Name on your account"></label>
+                <label class="field full">Transaction / reference ID <small>(if already paid)</small><input id="bankTid" type="text" placeholder="Reference number from your bank app"></label>
+              </div>
+            </div>
+            <div class="pay-panel" data-panel="Debit / Credit Card">
+              <p><b>Card payment.</b> Place your order below and we will confirm on WhatsApp how to complete your card payment. Never enter your card number on this page or in chat — we will never ask for your card number, PIN, OTP or CVV.</p>
+            </div>
+          </div>
+
+          <aside class="summary" aria-label="Order summary">
+            <h3>Order summary</h3>
+            <div id="sumItems"></div>
+            <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">Rs 0</span></div>
+            <div class="sum-row"><span>Delivery</span><span>Confirmed on WhatsApp</span></div>
+            <div class="sum-total"><span>Total</span><span id="sumTotal">Rs 0</span></div>
+            <p class="note">Karachi delivery 1–2 days · All Pakistan 3–7 days · 7-day returns &amp; exchange, refund available.</p>
+            <button class="btn btn-pink place-btn" type="submit" id="placeOrder">Place Order →</button>
+            <p class="secure-note">🔒 Your details go only to Toy &amp; Joy on WhatsApp to confirm and deliver your order.</p>
+          </aside>
+        </div>
+      </form>
+    </div>
+
+    <div id="checkoutSuccessView" style="display:none">
+      <div class="success">
+        <div class="tick">✓</div>
+        <h2>Your order is ready! 🎉</h2>
+        <div class="order-id" id="successOrderId"></div>
+        <p id="successText"></p>
+        <div class="success-actions">
+          <button class="btn btn-wa" id="sendWhatsApp">Send Order on WhatsApp →</button>
+          <button class="btn btn-outline" id="copyOrder">Copy order details</button>
+          <button class="btn btn-outline" id="editOrder">← Edit details</button>
+          <button class="btn btn-yellow" id="continueShopping">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -586,13 +876,14 @@ function openDrawer(){ drawer.classList.add("show"); overlay.classList.add("show
 function closeAll(){
   drawer.classList.remove("show"); overlay.classList.remove("show");
   document.getElementById("modal").classList.remove("show");
+  document.getElementById("checkoutModal").classList.remove("show");
 }
 document.getElementById("openBag").addEventListener("click", openDrawer);
 document.getElementById("closeBag").addEventListener("click", closeAll);
 overlay.addEventListener("click", closeAll);
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeAll(); });
 
-document.getElementById("checkout").addEventListener("click", function(){
+document.getElementById("quickWa").addEventListener("click", function(){
   var ids = Object.keys(state.bag);
   if(!ids.length){ toast("Your bag is empty — add a toy first 🧸"); return; }
   var lines = ["Assalamualaikum! Mujhe Toy & Joy se order karna hai:", ""];
@@ -600,8 +891,193 @@ document.getElementById("checkout").addEventListener("click", function(){
     var p = byId(id);
     lines.push("• " + p.name + " × " + state.bag[id] + " — " + rs(p.price*state.bag[id]));
   });
-  lines.push("", "Total: " + rs(bagTotal()), "", "Naam:", "City:", "Address:");
+  lines.push("", "Total: " + rs(bagTotal()), "", "Naam:", "City:", "Address:", "Payment method:");
   window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+});
+
+/* ---------- checkout ---------- */
+var checkoutModal = document.getElementById("checkoutModal");
+var lastOrder = null;
+
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function val(id){ return document.getElementById(id).value.trim(); }
+function selectedPay(){
+  var r = document.querySelector('input[name="pay"]:checked');
+  return r ? r.value : "Cash on Delivery (COD)";
+}
+function showPayPanel(){
+  var pay = selectedPay();
+  document.querySelectorAll(".pay-panel").forEach(function(el){
+    el.classList.toggle("show", el.dataset.panel === pay);
+  });
+}
+document.getElementById("payOptions").addEventListener("change", showPayPanel);
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-copy]"); if(!b) return;
+  var text = b.dataset.copy, label = b.dataset.copyLabel || "Details";
+  function done(){ toast(label + " copied ✓"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); done(); }catch(err){}
+    document.body.removeChild(ta);
+  }
+});
+
+function renderSummary(){
+  var ids = Object.keys(state.bag);
+  document.getElementById("sumItems").innerHTML = ids.map(function(id){
+    var p = byId(id);
+    return '<div class="sum-item"><span>' + esc(p.name) + ' × ' + state.bag[id] +
+      '</span><span>' + rs(p.price * state.bag[id]) + '</span></div>';
+  }).join("") || '<div class="sum-item"><span>Your bag is empty</span><span></span></div>';
+  document.getElementById("sumSubtotal").textContent = rs(bagTotal());
+  document.getElementById("sumTotal").textContent = rs(bagTotal());
+}
+function openCheckout(){
+  if(!Object.keys(state.bag).length){ toast("Your bag is empty — add a toy first 🧸"); return; }
+  drawer.classList.remove("show");
+  document.getElementById("modal").classList.remove("show");
+  document.getElementById("checkoutFormView").style.display = "";
+  document.getElementById("checkoutSuccessView").style.display = "none";
+  renderSummary(); showPayPanel();
+  overlay.classList.add("show");
+  checkoutModal.classList.add("show");
+  checkoutModal.querySelector(".checkout-card").scrollTop = 0;
+  setTimeout(function(){ document.getElementById("coName").focus({preventScroll:true}); }, 60);
+}
+document.getElementById("checkout").addEventListener("click", openCheckout);
+document.getElementById("checkoutX").addEventListener("click", closeAll);
+checkoutModal.addEventListener("click", function(e){ if(e.target === this) closeAll(); });
+
+function markField(id, ok){
+  var f = document.getElementById(id).closest(".field");
+  if(f) f.classList.toggle("invalid", !ok);
+  return ok;
+}
+function validateCheckout(){
+  var phone = val("coPhone").replace(/[\s-]/g, "");
+  var email = val("coEmail");
+  var checks = [
+    ["coName", val("coName").length >= 3],
+    ["coPhone", /^(\+92|0)?3\d{9}$/.test(phone)],
+    ["coEmail", !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],
+    ["coCity", val("coCity").length >= 2],
+    ["coAddress", val("coAddress").length >= 10]
+  ];
+  var firstBad = null;
+  checks.forEach(function(c){
+    if(!markField(c[0], c[1]) && !firstBad) firstBad = c[0];
+  });
+  if(firstBad){
+    document.getElementById(firstBad).focus();
+    toast("Please fill the highlighted details ✍️");
+    return false;
+  }
+  return true;
+}
+["coName","coPhone","coEmail","coCity","coAddress"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(){
+    this.closest(".field").classList.remove("invalid");
+  });
+});
+
+function payExtraLines(pay){
+  var lines = [];
+  if(pay === "Easypaisa"){
+    if(val("epNumber")) lines.push("Sender Easypaisa number: " + val("epNumber"));
+    if(val("epTid")) lines.push("Transaction ID: " + val("epTid"));
+    if(!val("epTid")) lines.push("Payment: account details chahiyein, phir screenshot + transaction ID bhej dunga/dungi.");
+  } else if(pay === "JazzCash"){
+    if(val("jcNumber")) lines.push("Sender JazzCash number: " + val("jcNumber"));
+    if(val("jcTid")) lines.push("Transaction ID: " + val("jcTid"));
+    if(!val("jcTid")) lines.push("Payment: account details chahiyein, phir screenshot + transaction ID bhej dunga/dungi.");
+  } else if(pay === "Bank Transfer"){
+    lines.push("Paid to: Raqmi — Yasmeen Faheem (020491050089)");
+    if(val("bankName")) lines.push("Sender bank: " + val("bankName"));
+    if(val("bankTitle")) lines.push("Sender account title: " + val("bankTitle"));
+    if(val("bankTid")) lines.push("Transaction / reference ID: " + val("bankTid"));
+    if(!val("bankTid")) lines.push("Payment: Raqmi account par transfer kar ke screenshot + reference ID bhej dunga/dungi.");
+  } else if(pay === "Debit / Credit Card"){
+    lines.push("Payment: card se pay karna hai, tareeqa confirm kar dein.");
+  } else {
+    lines.push("Payment: cash delivery par dunga/dungi.");
+  }
+  return lines;
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!Object.keys(state.bag).length){ toast("Your bag is empty — add a toy first 🧸"); return; }
+  if(!validateCheckout()) return;
+  var pay = selectedPay();
+  var now = new Date();
+  var stamp = now.getFullYear() + String(now.getMonth()+1).padStart(2,"0") + String(now.getDate()).padStart(2,"0");
+  var orderId = "TJ-" + stamp + "-" + Math.floor(1000 + Math.random()*9000);
+  var ids = Object.keys(state.bag);
+  var lines = ["Assalamualaikum! Mujhe Toy & Joy se order karna hai.", "",
+    "Order No: " + orderId, ""];
+  ids.forEach(function(id){
+    var p = byId(id);
+    lines.push("• " + p.name + " × " + state.bag[id] + " — " + rs(p.price*state.bag[id]));
+  });
+  lines.push("", "Subtotal: " + rs(bagTotal()),
+    "Delivery: WhatsApp par confirm kar dein",
+    "Total (delivery ke baghair): " + rs(bagTotal()), "",
+    "Naam: " + val("coName"),
+    "Phone / WhatsApp: " + val("coPhone"));
+  if(val("coEmail")) lines.push("Email: " + val("coEmail"));
+  lines.push("City: " + val("coCity"), "Address: " + val("coAddress"));
+  if(val("coArea")) lines.push("Area / landmark: " + val("coArea"));
+  if(val("coNotes")) lines.push("Notes: " + val("coNotes"));
+  lines.push("", "Payment method: " + pay);
+  payExtraLines(pay).forEach(function(l){ lines.push(l); });
+
+  lastOrder = {id: orderId, pay: pay, message: lines.join("\n")};
+  document.getElementById("successOrderId").textContent = "Order No: " + orderId;
+  var next = pay === "Cash on Delivery (COD)"
+    ? "Last step: tap below to send your order on WhatsApp. We will confirm it there, and you pay cash when your toys arrive."
+    : pay === "Debit / Credit Card"
+    ? "Last step: tap below to send your order on WhatsApp. We will confirm it there and confirm how to complete your card payment."
+    : pay === "Bank Transfer"
+    ? "Last step: tap below to send your order on WhatsApp, then transfer the total to our bank account and send the screenshot + reference number there.\n\nBank: Raqmi (Digital Current Account)\nAccount title: Yasmeen Faheem\nAccount number: 020491050089\nIBAN: PK54 RQMI 0000 0204 9105 0089"
+    : "Last step: tap below to send your order on WhatsApp. We will confirm it there and share our " + pay + " account details — then you pay and send the screenshot + transaction ID.";
+  document.getElementById("successText").textContent = next;
+  document.getElementById("checkoutFormView").style.display = "none";
+  document.getElementById("checkoutSuccessView").style.display = "";
+  checkoutModal.querySelector(".checkout-card").scrollTop = 0;
+});
+
+document.getElementById("sendWhatsApp").addEventListener("click", function(){
+  if(!lastOrder) return;
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lastOrder.message), "_blank");
+});
+document.getElementById("copyOrder").addEventListener("click", function(){
+  if(!lastOrder) return;
+  function done(){ toast("Order details copied ✓"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastOrder.message).then(done, function(){ fallbackCopy(); });
+  } else fallbackCopy();
+  function fallbackCopy(){
+    var ta = document.createElement("textarea");
+    ta.value = lastOrder.message; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+});
+document.getElementById("editOrder").addEventListener("click", function(){
+  document.getElementById("checkoutSuccessView").style.display = "none";
+  document.getElementById("checkoutFormView").style.display = "";
+  renderSummary();
+});
+document.getElementById("continueShopping").addEventListener("click", function(){
+  state.bag = {}; updateBag(); closeAll();
+  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
 });
 
 /* quick view */
@@ -615,19 +1091,21 @@ function openModal(id){
     '<div class="meta-chips">' +
       (p.age ? '<span>🎂 Age '+p.age+'</span>' : '') +
       (o ? '<span>🏷️ '+o+'% OFF</span>' : '') +
-      '<span>🚚 Karachi 1–2 days</span><span>💵 COD available</span></div>' +
+      '<span>🚚 Karachi 1–2 days</span><span>💵 COD · Easypaisa · JazzCash · Bank · Card</span></div>' +
     '<div class="price-row"><span class="price" style="font-size:1.7rem">'+rs(p.price)+'</span>' +
     (p.was ? '<span class="was">'+rs(p.was)+'</span>' : '') + '</div>' +
     '<div class="modal-actions">' +
       '<button class="btn btn-yellow" id="modalAdd">Add to Bag</button>' +
-      '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+
-        encodeURIComponent("Assalamualaikum! Mujhe ye toy order karna hai: " + p.name + " (" + rs(p.price) + ")") +
-      '">Order Now</a></div></div>';
+      '<button class="btn btn-pink" id="modalBuy">Buy Now →</button></div></div>';
   document.getElementById("modal").classList.add("show");
   overlay.classList.add("show");
   document.getElementById("modalX").addEventListener("click", closeAll);
   document.getElementById("modalAdd").addEventListener("click", function(){
     addToBag(id, 1); closeAll(); openDrawer();
+  });
+  document.getElementById("modalBuy").addEventListener("click", function(){
+    if(!state.bag[id]){ state.bag[id] = 1; updateBag(); }
+    openCheckout();
   });
 }
 document.getElementById("modal").addEventListener("click", function(e){ if(e.target===this) closeAll(); });
